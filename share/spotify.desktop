@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Spotify
+GenericName=Music Player
+Comment=Spotify Official Desktop Client for FreeBSD
+Exec=spotify %U
+Icon=spotify-client
+Terminal=false
+Type=Application
+Categories=Audio;Music;Player;AudioVideo;
+MimeType=x-scheme-handler/spotify;
+StartupWMClass=Spotify

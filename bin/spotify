@@ -1,0 +1,29 @@
+#!/bin/sh
+# ==============================================================================
+#  Official Spotify Desktop Client for FreeBSD (via Linuxulator)
+# ==============================================================================
+
+# Ensure PulseAudio socket & cookie are explicitly exported for Linuxulator
+if [ -z "$PULSE_SERVER" ]; then
+    if [ -S "/var/run/xdg/$USER/pulse/native" ]; then
+        export PULSE_SERVER="unix:/var/run/xdg/$USER/pulse/native"
+    elif [ -S "/tmp/pulse-pk/native" ]; then
+        export PULSE_SERVER="unix:/tmp/pulse-pk/native"
+    fi
+fi
+
+if [ -z "$PULSE_COOKIE" ] && [ -f "$HOME/.config/pulse/cookie" ]; then
+    export PULSE_COOKIE="$HOME/.config/pulse/cookie"
+fi
+
+export LIBGL_ALWAYS_SOFTWARE=1
+export LIBGL_DRI3_DISABLE=1
+
+# Execute Official Linux Spotify Desktop binary
+exec nice -n 5 /compat/linux/usr/share/spotify/spotify \
+    --no-sandbox \
+    --test-type \
+    --no-zygote \
+    --disable-gpu \
+    --disable-gpu-compositing \
+    "$@" >/dev/null 2>&1
