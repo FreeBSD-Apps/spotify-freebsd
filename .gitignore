@@ -1,0 +1,22 @@
+# Never commit proprietary binaries, packages, or local build artifacts
+*.deb
+*.rpm
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tgz
+*.spa
+*.bak
+*.node
+*.so
+*.so.*
+*.pak
+*.bin
+*.log
+*.core
+.DS_Store
+__pycache__/
+*.pyc
+build/
+dist/
+downloads/
