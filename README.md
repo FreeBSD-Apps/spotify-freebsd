@@ -1,5 +1,7 @@
 # Spotify Desktop for FreeBSD (Linuxulator / Rocky 9)
 
+![Spotify Desktop running on FreeBSD Hyprland](assets/screenshot.jpg)
+
 Automated installer and compatibility patcher to run the official **Spotify Desktop Client** on **FreeBSD 14 / 15 (`amd64`)** via the 64-bit Linuxulator (`linux_base-rl9`) — with full Search, Browse, and PulseAudio/PipeWire playback support!
 
 > [!NOTE]
